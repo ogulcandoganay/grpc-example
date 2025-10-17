@@ -22,6 +22,16 @@ public class Stock {
 
     private String currency;
 
+    /**
+     * JPA Callback: Kayıt DB'ye kaydedilmeden hemen önce çalışır.
+     * lastUpdated alanına otomatik zaman damgası atar.
+     */
+    @PrePersist
+    public void prePersist() {
+        if (lastUpdated == null) {
+            lastUpdated = LocalDateTime.now();
+        }
+    }
 
 
     // getter ve setter'lar
